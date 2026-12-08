@@ -86,7 +86,7 @@ public class CustomerVo {
 }
 ```
 
-内置规则（`DesensitizeType`，共 7 种）：`CHINESE_NAME`、`ID_CARD`、`MOBILE_PHONE`、`BANK_CARD`、`EMAIL`、`PASSWORD`、`CUSTOM`。
+内置规则（`DesensitizeType`，共 11 种）：`CHINESE_NAME`、`ID_CARD`、`MOBILE_PHONE`、`BANK_CARD`、`EMAIL`、`PASSWORD`、`ADDRESS`、`FIXED_PHONE`、`EMPTY`、`NONE`（解脱敏明文放行）、`CUSTOM`。同时支持通过 `DesensitizeContext.setRuleProvider(...)` 与 `setCurrent(...)` 注入接口字段级动态脱敏与解脱敏策略（按数据归属租户、部门分支、跨租户合作方、角色豁免及审批工单动态裁决）。
 
 #### 2.2.1 内部微服务 RPC 脱敏旁路放行机制 (`InternalRpcDesensitizeFilter`)
 > [!IMPORTANT]

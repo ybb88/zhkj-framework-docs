@@ -42,7 +42,7 @@ io.github.ybb88.framework.mybatis
 │   ├── BaseRepository.java              # 扩展 IService 的仓储接口
 │   └── BaseRepositoryImpl.java
 ├── ZhkjMetaObjectHandler.java           # 审计与盲索引自动填充
-├── config/MybatisPlusConfiguration.java # 扫描器、SqlSessionFactory、插件链、MetaObjectHandler
+├── config/MybatisPlusConfiguration.java # 扫描器、SqlSessionFactory、SqlSessionTemplate、插件链、MetaObjectHandler
 ├── aot/MybatisRuntimeHints.java         # AOT 运行时提示
 ├── crypto/
 │   ├── handler/EncryptTypeHandler.java  # 存储加解密 TypeHandler
@@ -69,7 +69,7 @@ io.github.ybb88.framework.mybatis
 
 自动装配（`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`）：
 
-- `MybatisPlusConfiguration`
+- `MybatisPlusConfiguration`（在 `DynamicDataSourceAutoConfiguration` 之后、`MybatisPlusAutoConfiguration` 之前执行，确保多数据源路由就绪后注册带拦截器链的 `SqlSessionFactory` 与 `SqlSessionTemplate`）
 - `MybatisDataScopeAutoConfiguration`（需 `zhkj.datascope.enabled=true`）
 - `MybatisTenantAutoConfiguration`（需 `zhkj.tenant.enabled=true`）
 

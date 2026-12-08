@@ -197,11 +197,11 @@ io.github.ybb88.framework
 ### 4.6 展示态脱敏
 
 - `@Desensitize`（`io.github.ybb88.framework.desensitize.annotation.Desensitize`）：属性 `type`（默认 `CUSTOM`）、`rule`（默认 `CUSTOM`）、`prefixKeep`、`suffixKeep`（仅 `CUSTOM` 生效）、`mask`（默认 `*`）。注解标注 `@JsonSerialize(using = DesensitizeJsonSerializer.class)`。
-- `DesensitizeType` 共 7 种：`CHINESE_NAME`、`ID_CARD`、`MOBILE_PHONE`、`BANK_CARD`、`EMAIL`、`PASSWORD`、`CUSTOM`。
-- `DesensitizeContext`：线程级开关，`disable()`、`enable()`、`isDisabled()`、`clear()`。`starter-web` 的 `InternalRpcDesensitizeFilter` 使用该开关。
-- `DesensitizeUtil`：`mobilePhone`、`idCard`、`bankCard`、`password`、`chineseName`、`email`、`maskAround(str, prefixKeep, suffixKeep)`、`desensitize(origin, DesensitizeType)`、`autoDesensitize(fieldName, value)`。
+- `DesensitizeType` 共 11 种：`CHINESE_NAME`、`ID_CARD`、`MOBILE_PHONE`、`BANK_CARD`、`EMAIL`、`PASSWORD`、`ADDRESS`（保留前 6 位，其余星号遮蔽）、`FIXED_PHONE`（固话/分机，保留后 4 位）、`EMPTY`（清空置空）、`NONE`（明文放行/解脱敏）、`CUSTOM`。
+- `DesensitizeContext`：线程级开关（`disable()`、`enable()`、`isDisabled()`、`clear()`）与接口级动态脱敏请求上下文（`getCurrent()`、`setCurrent(context)`，含 `httpMethod`、`requestUri`、`actorTenantId`、`actorOrgId`、`actorOrgPath`、`actorUserId`、`actorRoles`、`approvedTicketNo` 等）及全局 `DesensitizeRuleProvider`（`getRuleProvider()` / `setRuleProvider(...)`）。`starter-web` 的 `InternalRpcDesensitizeFilter` 与业务侧动态脱敏过滤器均使用该上下文。
+- `DesensitizeUtil`：`mobilePhone`、`idCard`、`bankCard`、`password`、`chineseName`、`email`、`address`、`fixedPhone`、`maskByRegex`、`maskAround(str, prefixKeep, suffixKeep[, maskChar, maskLength])`、`applyRule(origin, DesensitizeRule)`、`desensitize(origin, DesensitizeType)`、`autoDesensitize(fieldName, value)`。
 - `DesensitizeUtil.email` 对单字符本地部分（如 `a@example.com`）输出掩码 `a*@example.com`，此前原样输出明文；输入无 `@` 时原样返回。
-- `DesensitizeRuleProvider` SPI 与 `DefaultStaticRuleProvider`（默认实现）负责按字段解析规则。
+- `DesensitizeRuleProvider` SPI（支持 `resolveRule(fieldPath)` 与带请求上下文及当前行对象的 `resolveRule(context, fieldPath, currentBean)`）与 `DefaultStaticRuleProvider`（默认实现）负责按字段或动态策略解析脱敏/解脱敏规则（`DesensitizeRule.bypass=true` 时跳过脱敏输出明文）。`ZhkjAnnotationIntrospector` 与 `DesensitizeJsonSerializer` 支持对未显式标注 `@Desensitize` 的 `String` 属性按动态策略执行脱敏。
 
 ### 4.7 校验注解
 
