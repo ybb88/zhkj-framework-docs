@@ -8,7 +8,7 @@
 
 ## 📋 1. 架构定位与职责
 
-- **`ZhkjApplication` 门面**: 替代直接调用 `SpringApplication.run`，统一服务名拼装、Profile 判定与框架内置属性注入。
+- **`ZhkjApplication` 门面**: 替代直接调用 `SpringApplication.run`，统一服务名拼装、Profile 判定、框架内置属性注入，并默认设置 Nacos gRPC 客户端超时（`nacos.remote.client.grpc.{server.check.timeout,health.timeout,timeout}=10000`）。
 - **Profile 判定**: 从命令行参数、系统属性、系统环境变量中读取 `spring.profiles.active`；未指定时默认 `dev`；激活的 Profile 数量大于 1 时（不限于 `dev` / `test` / `prod`）抛出 `RuntimeException`。
 - **扩展 SPI**: `LauncherService` 通过 `ServiceLoader` 加载，按 `getOrder()` 升序回调，可修改 `SpringApplicationBuilder`。
 - **自动装配**: `ZhkjLaunchConfiguration` 注册 `ServerInfo` 与 `StartEventListener` 两个 Bean，并启用 `ZhkjProperties`。
